@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Bunny ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top left, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: rgba(255, 75, 110, 0.7);
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(1); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Envelope design */
+    .envelope {
+      width: 90vw;
+      max-width: 400px;
+      position: relative;
+      background: #fff0f5;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      overflow: hidden;
+      padding: 0;
+      z-index: 10;
+    }
+
+    /* Envelope flap */
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      border-left: 50% solid transparent;
+      border-right: 50% solid transparent;
+      border-bottom: 40px solid #ff4b6e;
+      transform-origin: top center;
+      transition: transform 1s ease;
+      z-index: 20;
+    }
+
+    /* Card content */
+    .card-content {
+      padding: 5vw;
+      text-align: center;
+    }
+
+    h1 {
+      color: #ff4b6e;
+      font-size: 8vw;
+      margin-bottom: 3vw;
+    }
+
+    .buttons {
+      margin-top: 5vw;
+      position: relative;
+      height: 20vw;
+    }
+
+    button {
+      padding: 3vw 6vw;
+      font-size: 4vw;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      position: absolute;
+    }
+
+    /* Yes button pulse animation */
+    #yesBtn {
+      background: #ff4b6e;
+      color: white;
+      left: 20%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    #noBtn {
+      background: #999;
+      color: white;
+      left: 60%;
+    }
+
+    #message {
+      margin-top: 5vw;
+      font-size: 4vw;
+      color: #ff4b6e;
+      display: none;
+      line-height: 1.5;
+      text-align: justify;
+      max-height: 60vh;
+      overflow-y: auto;
+      opacity: 0;
+      transition: opacity 1s ease, transform 1s ease;
+      transform: translateY(-20px);
+    }
+
+    /* Show message with animation */
+    .showMessage {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="envelope">
+    <div class="flap" id="flap"></div>
+    <div class="card-content">
+      <h1>Will you be my Valentine?</h1>
+
+      <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">Yes 💖</button>
+        <button id="noBtn" onmouseover="moveNo()">No 😏</button>
+      </div>
+
+      <div id="message">
+        Heyyy love, happy Valentine’s Day! This is just for you, babyy. I did a little coding for this — which I honestly don’t know much about — but I still wanted to do something special for my special person. I love you so much, babyy, and I just wanted to let you know that you are very special, incredibly handsome, super cute, and absolutely perfect. You are literally my everything.  
+        So, since you chose to be my Valentine, I’m so glad — it feels like I’m proposing to you all over again, and it feels amazing.  
+        So yes… I love you a lot! 💖
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let yesSize = 4; // vw
+
+    function sayYes() {
+      // Open flap
+      document.getElementById("flap").style.transform = "rotateX(180deg)";
+      
+      // Show message after flap opens
+      setTimeout(() => {
+        const msg = document.getElementById("message");
+        msg.classList.add("showMessage");
+      }, 800);
+    }
+
+    function moveNo() {
+      let noBtn = document.getElementById("noBtn");
+      let yesBtn = document.getElementById("yesBtn");
+
+      let x = Math.random() * 60; // vw
+      let y = Math.random() * 20; // vw
+      noBtn.style.left = x + "vw";
+      noBtn.style.top = y + "vw";
+
+      // Make Yes button bigger
+      yesSize += 1;
+      yesBtn.style.fontSize = yesSize + "vw";
+      yesBtn.style.padding = (3 + yesSize/2) + "vw " + (6 + yesSize/2) + "vw";
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (3 + Math.random() * 5) + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+</html>
